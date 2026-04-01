@@ -1,0 +1,49 @@
+class MyCircularQueue {
+    int[] q;
+    int front = 0, size = 0, cap;
+
+    public MyCircularQueue(int k) {
+        cap = k;
+        q = new int[k];
+    }
+
+    public boolean enQueue(int val) {
+        if (isFull()) return false;
+        q[(front + size) % cap] = val;
+        size++;
+        return true;
+    }
+
+    public boolean deQueue() {
+        if (isEmpty()) return false;
+        front = (front + 1) % cap;
+        size--;
+        return true;
+    }
+
+    public int Front() {
+        return isEmpty() ? -1 : q[front];
+    }
+
+    public int Rear() {
+        return isEmpty() ? -1 : q[(front + size - 1) % cap];
+    }
+
+    public boolean isEmpty() {
+        return size == 0;
+    }
+
+    public boolean isFull() {
+        return size == cap;
+    }
+}
+
+OUTPUTS:
+
+Input
+["MyCircularQueue","enQueue","enQueue","enQueue","enQueue","Rear","isFull","deQueue","enQueue","Rear"]
+[[3],[1],[2],[3],[4],[],[],[],[4],[]]
+Output
+[null,true,true,true,false,3,true,true,true,4]
+Expected
+[null,true,true,true,false,3,true,true,true,4]
